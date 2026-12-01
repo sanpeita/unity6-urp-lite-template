@@ -57,6 +57,16 @@ git clone git@github.com:sanpeita/unity6-urp-lite-template.git my-project
 
 > `Library/` `Temp/` は `.gitignore` 済みです。コミットしないでください（実測 1.8GB になります）。
 
+### ZIPダウンロードでも同じように使えます（実測）
+
+GitHub の「Code → Download ZIP」で落として展開するだけでも動きます。
+実測: 展開したフォルダをそのまま Unity で開き、Validator **22項目 ALL PASS**、Windows ビルドも成功。
+
+- `.gitignore` / `.gitattributes` / `.editorconfig` は ZIP にも含まれます
+- 展開後のフォルダ名は `unity6-urp-lite-template-main`。Unity Hub ではこのフォルダを指定
+- ZIP には `.git` が入らないので、履歴管理するなら展開後に `git init` してから使う
+- ブラウザ経由だと Windows が Mark-of-the-Web を付けます。本リポジトリは DLL やネイティブプラグインを含まないため通常は影響しませんが、警告が出たらファイルのプロパティから「ブロックの解除」を
+
 ## 自己検証
 
 テンプレートの設定が壊れていないかは、同梱の Validator で機械的に確認できます。
